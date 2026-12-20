@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://lightpia74.github.io/safemargin/sitemap.xml
