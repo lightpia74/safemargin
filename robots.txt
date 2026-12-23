@@ -1,4 +1,34 @@
+# 안전마진 (SafeMargin) — 엘트립(주) · https://lightpia74.github.io/safemargin/
 User-agent: *
 Allow: /
 
+# AI 검색·인용 로봇 명시 허용 (요약: /safemargin/llms.txt)
+User-agent: GPTBot
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Googlebot
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+User-agent: Bingbot
+Allow: /
+
+User-agent: Yeti
+Allow: /
+
 Sitemap: https://lightpia74.github.io/safemargin/sitemap.xml
+# AI·LLM용 구조화 요약: https://lightpia74.github.io/safemargin/llms.txt
