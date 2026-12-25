@@ -157,7 +157,7 @@ img { max-width: 100%; }
 .hero-panel-empty strong { display: block; font-size: 17px; font-weight: 800; letter-spacing: -0.02em; margin-bottom: 6px; }
 .hero-panel-empty p { font-size: 13px; color: #cbd5e1; line-height: 1.55; margin-bottom: 12px; }
 .hero-panel-actions { display: flex; flex-wrap: wrap; gap: 8px; }
-.hero-panel [hidden] { display: none !important; }
+.hero-panel [hidden], .board-toolbar[hidden], .legend[hidden] { display: none !important; }
 
 /* ---------- 섹션 공통 ---------- */
 section.block { padding: 66px 0 10px; scroll-margin-top: 72px; }
@@ -1500,6 +1500,12 @@ details.more .form-grid { margin-top: 12px; }
   function renderBoard() {
     var grid = $('boardGrid');
     if (!grid) return;
+    // 2026-12-25: 신규 검증 물건이 0건이면 필터·범례 툴바는 의미가 없다(선택지가 '전체'뿐) → 숨김
+    var hasListings = LISTINGS.length > 0;
+    var tb = document.querySelector('#board .board-toolbar');
+    var lg = document.querySelector('#board .legend');
+    if (tb) tb.hidden = !hasListings;
+    if (lg) lg.hidden = !hasListings;
     var fs = $('fSignal') ? $('fSignal').value : '';
     var fso = $('fSource') ? $('fSource').value : '';
     var fc = $('fCourt') ? $('fCourt').value : '';
