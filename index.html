@@ -153,6 +153,11 @@ img { max-width: 100%; }
 .stat strong { font-size: 24px; font-weight: 800; letter-spacing: -0.03em; }
 .stat small { font-size: 11.5px; color: #94a3b8; display: block; margin-top: 2px; }
 .hero-panel-foot { margin-top: 12px; font-size: 11.5px; color: #94a3b8; line-height: 1.5; }
+.hero-panel-empty { padding: 2px 0 4px; }
+.hero-panel-empty strong { display: block; font-size: 17px; font-weight: 800; letter-spacing: -0.02em; margin-bottom: 6px; }
+.hero-panel-empty p { font-size: 13px; color: #cbd5e1; line-height: 1.55; margin-bottom: 12px; }
+.hero-panel-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.hero-panel [hidden] { display: none !important; }
 
 /* ---------- 섹션 공통 ---------- */
 section.block { padding: 66px 0 10px; scroll-margin-top: 72px; }
@@ -210,6 +215,9 @@ section.block { padding: 66px 0 10px; scroll-margin-top: 72px; }
 .empty-state { grid-column: 1 / -1; text-align: center; padding: 44px 20px; background: #fff; border: 1px dashed #cbd5e1; border-radius: 18px; }
 .empty-state strong { font-size: 17px; display: block; margin-bottom: 4px; }
 .empty-state p { color: var(--muted); margin-bottom: 14px; font-size: 14px; }
+.empty-state.empty-board { padding: 38px 20px; }
+.empty-state.empty-board p { max-width: 640px; margin-left: auto; margin-right: auto; line-height: 1.6; }
+.empty-actions { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
 
 .board-foot { margin-top: 18px; background: #fff; border: 1px solid var(--line); border-radius: var(--radius); padding: 16px 18px; font-size: 13px; color: var(--muted); }
 .board-foot strong { color: var(--ink); }
@@ -559,11 +567,19 @@ details.more .form-grid { margin-top: 12px; }
           <strong>오늘의 안전마진 보드</strong>
           <span id="asOfText">2026-12-20 17:20 KST</span>
         </div>
-        <div class="stat-grid">
+        <div class="stat-grid" id="statGrid">
           <div class="stat"><span>검토 물건</span><strong id="statTotal">6건</strong><small>법원경매 · 공매</small></div>
           <div class="stat"><span>GO-REVIEW</span><strong id="statGo">2건</strong><small>우선 검토</small></div>
           <div class="stat"><span>CAUTION</span><strong id="statCaution">2건</strong><small>인수 위험 확인</small></div>
           <div class="stat"><span>기일 임박(D-2 이내)</span><strong id="statNear">6건</strong><small>매각기일·입찰마감 기준</small></div>
+        </div>
+        <div class="hero-panel-empty" id="heroPanelEmpty" hidden>
+          <strong>오늘 기준 신규 검증 물건 0건</strong>
+          <p>최근 검토 물건 <b id="heroArchiveCount">11건</b>은 매각기일이 지나 아카이브에 보관 중입니다. 새 물건이 확인되면 관심지역 무료 알림으로 알려드립니다.</p>
+          <div class="hero-panel-actions">
+            <a href="#alert" class="btn btn-sm btn-primary">무료 알림 받기</a>
+            <a href="#calculator" class="btn btn-sm btn-ghost">최대입찰가 계산기</a>
+          </div>
         </div>
         <p class="hero-panel-foot">※ 공개 요약 기반 스냅샷입니다. 입찰 전 등기부등본·매각물건명세서·공고문 원문을 반드시 확인하세요.</p>
       </aside>
@@ -579,7 +595,7 @@ details.more .form-grid { margin-top: 12px; }
           <h2>① 오늘의 AI 안전마진 경공매 보드</h2>
           <p>감정가·최저가·실거래 중위·유찰 횟수·권리 요약을 규칙 기반으로 점수화해 <b>GO-REVIEW / WATCH / CAUTION</b> 신호를 붙였습니다. 카드의 <b>계산기에 불러오기</b>로 바로 최대입찰가를 역산해 보세요.</p>
         </div>
-        <span class="sec-badge">기준 2026-12-20</span>
+        <span class="sec-badge">최근 스냅샷 2026-12-20</span>
       </div>
 
       <div class="board-toolbar" role="search" aria-label="물건 필터">
@@ -647,7 +663,7 @@ details.more .form-grid { margin-top: 12px; }
       <div class="calc-grid">
         <form class="panel" id="calcForm" autocomplete="off" onsubmit="return false">
           <h3>물건·비용 조건 입력</h3>
-          <p class="hint">예시 버튼으로 오늘의 보드 물건을 바로 불러올 수 있습니다.</p>
+          <p class="hint">예시 버튼으로 샘플 조건을 바로 불러올 수 있습니다.</p>
           <div class="preset-row">
             <button type="button" class="chip-btn" id="preset50666">예시 ① 수원 율전동 2026타경50666</button>
             <button type="button" class="chip-btn" id="preset51009">예시 ② 용인 보라동 2026타경51009</button>
@@ -1208,6 +1224,10 @@ details.more .form-grid { margin-top: 12px; }
     if (!isFinite(n)) return '—';
     return (Math.round(n * Math.pow(10, digits || 1)) / Math.pow(10, digits || 1)).toFixed(digits == null ? 1 : digits) + '%';
   }
+  function fmtLastRun(s) {
+    var m = /^(\d{4})-(\d{2})-(\d{2})T(\d{2}):(\d{2})/.exec(String(s || ''));
+    return m ? (m[2] + '-' + m[3] + ' ' + m[4] + ':' + m[5] + ' KST') : '';
+  }
   function pad2(n) { return (n < 10 ? '0' : '') + n; }
   function parseYmd(s) {
     var p = String(s || '').split('-');
@@ -1502,6 +1522,22 @@ details.more .form-grid { margin-top: 12px; }
     });
     $('boardCount').textContent = rows.length + '건';
     if (!rows.length) {
+      if (!LISTINGS.length) {
+        grid.innerHTML = '<div class="empty-state empty-board"><strong>오늘 기준 신규로 검증된 물건이 없습니다.</strong>' +
+          '<p>최근 검토 물건 ' + ARCHIVE.length + '건은 매각기일이 지나 아래 <b>지난 회차 분석 사례</b>에 아카이브로 보관 중입니다.<br>새 물건이 확인되면 관심지역 무료 알림으로 알려드리고, 최대입찰가 계산기·배당표 시뮬레이터는 지금 바로 무료로 쓸 수 있습니다.</p>' +
+          '<div class="empty-actions"><a class="btn btn-sm btn-primary" href="#alert">무료 알림 받기</a>' +
+          '<a class="btn btn-sm btn-ghost" href="#calculator">최대입찰가 계산기</a>' +
+          '<button type="button" class="btn btn-sm btn-ghost" id="openArchive">지난 검토 사례 보기</button></div></div>';
+        var oa = $('openArchive');
+        if (oa) oa.addEventListener('click', function () {
+          var det = document.querySelector('#board details.more');
+          if (det) { det.open = true; det.scrollIntoView({ behavior: 'smooth', block: 'center' }); }
+        });
+        renderArchive();
+        var det = document.querySelector('#board details.more');
+        if (det) det.open = true;
+        return;
+      }
       grid.innerHTML = '<div class="empty-state"><strong>조건에 맞는 물건이 없습니다.</strong><p>필터를 초기화하거나 다른 조건을 선택해 보세요.</p><button type="button" class="btn btn-sm btn-primary" id="resetFilters">필터 초기화</button></div>';
       var rf = $('resetFilters'); if (rf) rf.addEventListener('click', resetFilters);
       return;
@@ -1518,6 +1554,8 @@ details.more .form-grid { margin-top: 12px; }
   function renderArchive() {
     var el = $('archiveList');
     if (!el) return;
+    var sum = document.querySelector('#board details.more summary');
+    if (sum) sum.textContent = '지난 회차 분석 사례 ' + ARCHIVE.length + '건 (기일 경과·NO-BID 포함) 보기';
     el.innerHTML = ARCHIVE.map(function (a) {
       var meta = SIGNAL_META[a.signal] || SIGNAL_META.WATCH;
       return '<li class="arch-item"><span class="sig sig-xs ' + meta.cls + '">' + esc(meta.label) + '</span> <b>' + esc(a.caseNo) + '</b> · ' + esc(a.title) + ' <span class="muted">(' + esc(a.court) + ' · ' + esc(a.bidDate) + ' · ' + esc(a.minimum) + ')</span><br><span class="arch-note">' + esc(a.note) + '</span></li>';
@@ -1533,7 +1571,13 @@ details.more .form-grid { margin-top: 12px; }
     if ($('statGo')) $('statGo').textContent = go + '건';
     if ($('statCaution')) $('statCaution').textContent = caution + '건';
     if ($('statNear')) $('statNear').textContent = near + '건';
-    if ($('asOfText')) $('asOfText').textContent = DATA.asOfTime || ASOF || '';
+    if ($('statGrid')) $('statGrid').hidden = active === 0;
+    if ($('heroPanelEmpty')) $('heroPanelEmpty').hidden = active !== 0;
+    if ($('heroArchiveCount')) $('heroArchiveCount').textContent = ARCHIVE.length + '건';
+    if ($('asOfText')) {
+      var lr = fmtLastRun(DATA.lastRunAt);
+      $('asOfText').textContent = (DATA.asOfTime || ASOF || '') + (lr ? ' · 갱신 ' + lr : '');
+    }
   }
 
   /* =========================================================
@@ -1659,7 +1703,7 @@ details.more .form-grid { margin-top: 12px; }
     if ($('calcDetailNote')) {
       $('calcDetailNote').textContent = '취득세 합계율 ' + a.acqRateTotal + '%' + (a.rates.manual ? ' (직접 입력)' : '') +
         ' · 대출금 ' + fmtEok(a.loan) + '원 · 자기자본 ' + fmtEok(a.equity) + '원 · 예상 매도가 ' + fmtEok(c.marketPrice) + '원' +
-        (atMax ? ' · 최대 입찰가 기준 자기자본 수익률 ' + fmtPct(atMax.roi) + '%' : '');
+        (atMax ? ' · 최대 입찰가 기준 자기자본 수익률 ' + fmtPct(atMax.roi) : '');
     }
     var warn = $('calcWarn');
     if (warn) {
