@@ -422,6 +422,21 @@ details.more .form-grid { margin-top: 12px; }
   .panel, .listing-card { box-shadow: none; border-color: #999; }
 }
 
+
+/* ---------- 2026-12-26 F1·F2 전환 패치 ---------- */
+.legal-bar p { margin: 0; }
+.legal-bar .legal-short { display: none; }
+.legal-bar .legal-more { background: none; border: 0; padding: 0; margin: 0; font: inherit; color: #92400e; font-weight: 700; text-decoration: underline; cursor: pointer; white-space: nowrap; }
+@media (max-width: 560px) {
+  .legal-bar .legal-short { display: block; line-height: 1.45; }
+  .legal-bar .legal-full { display: none; }
+  .legal-bar.open .legal-full { display: block; margin-top: 4px; }
+  .lead-optional { margin-top: 12px; }
+  .lead-optional summary { display: block; list-style: none; font-size: 13px; line-height: 1.45; }
+  .lead-optional summary::-webkit-details-marker { display: none; }
+  .lead-optional summary::after { content: " ▼"; font-size: 11px; }
+  .lead-optional[open] summary::after { content: " ▲"; }
+}
 </style>
 <script type="application/ld+json">
 {
@@ -539,7 +554,9 @@ details.more .form-grid { margin-top: 12px; }
   <!-- 최상단 법적 고지 -->
   <div class="legal-bar" id="legalNotice" role="note" aria-label="법적 고지 요약">
     <div class="wrap">
-      <strong>법적 고지</strong> 안전마진은 <b>참고용 수치 모의계산·공개 요약 정보 제공 도구</b>이며, 변호사법상 법률 자문·소송/경매 대리, 법무사법상 등기·입찰 대리, 공인중개사법상 부동산 중개·알선, 대부업법상 대출 중개, 자본시장법상 투자 권유·자문이 아닙니다. 계산기·배당표·신호등은 입력 가정치와 공개 요약 데이터 기반의 <b>참고용 추정치</b>로 실제 대법원 법원경매정보·온비드 원본 공고문, 등기부등본, 현황조사서, 세대열람, 실제 세법·금리·명도 비용과 다를 수 있으며, 최종 확인과 책임은 이용자 본인에게 있습니다. 이용자가 본 사이트의 정보·계산 결과·신호등을 참고하여 행한 입찰·낙찰·계약·투자·제3자 상담으로 발생한 일체의 민·형사상 손해에 대해 운영사 엘트립(주)는 어떠한 법적 책임도 지지 않습니다. <a href="#disclaimer">면책 전문 보기</a>
+      <p class="legal-short"><strong>법적 고지</strong> 참고용 수치 모의계산·공개 요약 정보 제공 도구이며, 법률·중개·투자 자문이 아닙니다. <a href="#disclaimer">면책 전문 보기</a> <button type="button" class="legal-more" id="legalMore" aria-expanded="false" aria-controls="legalFull">고지 전문</button></p>
+      <p class="legal-full" id="legalFull"><strong>법적 고지</strong> 안전마진은 <b>참고용 수치 모의계산·공개 요약 정보 제공 도구</b>이며, 변호사법상 법률 자문·소송/경매 대리, 법무사법상 등기·입찰 대리, 공인중개사법상 부동산 중개·알선, 대부업법상 대출 중개, 자본시장법상 투자 권유·자문이 아닙니다. 계산기·배당표·신호등은 입력 가정치와 공개 요약 데이터 기반의 <b>참고용 추정치</b>로 실제 대법원 법원경매정보·온비드 원본 공고문, 등기부등본, 현황조사서, 세대열람, 실제 세법·금리·명도 비용과 다를 수 있으며, 최종 확인과 책임은 이용자 본인에게 있습니다. 이용자가 본 사이트의 정보·계산 결과·신호등을 참고하여 행한 입찰·낙찰·계약·투자·제3자 상담으로 발생한 일체의 민·형사상 손해에 대해 운영사 엘트립(주)는 어떠한 법적 책임도 지지 않습니다. <a href="#disclaimer">면책 전문 보기</a>
+</p>
     </div>
   </div>
 
@@ -583,6 +600,91 @@ details.more .form-grid { margin-top: 12px; }
         </div>
         <p class="hero-panel-foot">※ 공개 요약 기반 스냅샷입니다. 입찰 전 등기부등본·매각물건명세서·공고문 원문을 반드시 확인하세요.</p>
       </aside>
+    </div>
+  </section>
+
+  <!-- ⑤ 무료 알림 신청 -->
+  <section class="block" id="alert">
+    <div class="wrap lead-grid">
+      <div class="lead-copy">
+        <div class="kicker">Free Alert &amp; Consultation</div>
+        <h2>관심지역 새 물건, 매일 아침 알려드립니다</h2>
+        <p>무료 알림을 신청하면 관심 지역·유형의 신규 경공매 물건과 안전마진 신호를 정리해 안내합니다. PRO(월 9,900원 예정)는 아직 미오픈으로, 이 폼에서는 결제 없이 출시 알림 사전 신청만 접수합니다. 경락대출·명도·법무사 제휴 상담도 같은 폼으로 접수할 수 있습니다.</p>
+        <ul>
+          <li>신청 즉시 이메일이 발송되는 것은 아니며, 접수 순서대로 안내드립니다.</li>
+          <li>입력하신 정보는 알림·상담 목적으로만 저장하며 외부 광고·제3자 제공에 사용하지 않습니다.</li>
+          <li>원치 않으시면 언제든 수신을 중단할 수 있습니다.</li>
+        </ul>
+      </div>
+      <form class="panel lead-form" id="leadForm" novalidate>
+        <h3>신청 접수</h3>
+        <p class="hint">모든 항목 중 성함·이메일·동의(개인정보 수집·이용 및 면책·책임 동의)는 필수입니다. 연락처·관심 지역·관심 유형·요청 내용은 선택 항목입니다.</p>
+        <div class="form-grid">
+          <div class="field wide">
+            <label for="lKind">신청 유형</label>
+            <select id="lKind">
+              <option value="alert">무료 알림 신청 (관심지역 신규 물건)</option>
+              <option value="pro">PRO 출시 알림 (월 9,900원 예정 · 현재 결제 없음)</option>
+              <option value="b2b">제휴 상담 (경락대출·명도·법무사)</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="lName">성함</label>
+            <input type="text" id="lName" name="name" autocomplete="name" placeholder="홍길동" required>
+          </div>
+          <div class="field">
+            <label for="lEmail">이메일</label>
+            <input type="text" id="lEmail" name="email" inputmode="email" autocomplete="email" placeholder="name@example.com" required>
+          </div>
+        </div>
+        <details class="more lead-optional" id="leadOptional">
+          <summary>선택 항목 더 보기 — 연락처 · 관심 지역 · 관심 유형 · 요청·상담 내용 (선택, 나중에 채워도 됩니다)</summary>
+          <div class="form-grid">
+          <div class="field">
+            <label for="lPhone">연락처 <small style="font-weight:500">(선택)</small></label>
+            <input type="text" id="lPhone" name="phone" inputmode="tel" autocomplete="tel" placeholder="010-0000-0000">
+          </div>
+          <div class="field">
+            <label for="lRegion">관심 지역</label>
+            <select id="lRegion">
+              <option value="서울 송파·강동">서울 송파·강동</option>
+              <option value="서울 전체">서울 전체</option>
+              <option value="수원·용인">수원·용인</option>
+              <option value="경기 남부">경기 남부</option>
+              <option value="경기 전체">경기 전체</option>
+              <option value="광역시">부산·대구 등 광역시</option>
+              <option value="전국">전국</option>
+            </select>
+          </div>
+          <div class="field wide">
+            <label for="lInterest">관심 물건 유형</label>
+            <select id="lInterest">
+              <option value="아파트">아파트</option>
+              <option value="상가·업무용">상가·업무용</option>
+              <option value="단독·다가구">단독·다가구</option>
+              <option value="오피스텔">오피스텔</option>
+              <option value="토지·기타">토지·기타</option>
+              <option value="전체">전체</option>
+            </select>
+          </div>
+          <div class="field wide">
+            <label for="lMessage">요청·상담 내용 <small style="font-weight:500">(선택)</small></label>
+            <textarea id="lMessage" name="message" placeholder="예: 송파구 아파트 5억 이하, 대항력 없는 물건만 알림 받고 싶습니다."></textarea>
+          </div>
+          </div>
+        </details>
+        <label class="hp" for="lWebsite" aria-hidden="true">Website<input type="text" id="lWebsite" name="website" tabindex="-1" autocomplete="off"></label>
+        <label class="consent-line" for="lConsent">
+          <input type="checkbox" id="lConsent">
+          <span><b>[필수]</b> 개인정보 수집·이용(성함·이메일·연락처를 알림·상담 목적으로 저장)에 동의합니다.</span>
+        </label>
+        <label class="consent-line" for="lDisclaimer">
+          <input type="checkbox" id="lDisclaimer">
+          <span><b>[필수]</b> 본 서비스는 참고용 정보 제공 도구이며, 실제 입찰·투자·법률 판단의 책임은 이용자 본인에게 있음에 동의합니다.</span>
+        </label>
+        <button type="submit" class="btn btn-primary btn-lg" id="leadSubmit" style="width:100%">신청 접수하기</button>
+        <div class="lead-status" id="leadStatus" role="status" aria-live="polite" hidden></div>
+      </form>
     </div>
   </section>
 
@@ -983,86 +1085,6 @@ details.more .form-grid { margin-top: 12px; }
           <p class="calc-note">※ 상담 접수는 안내·연결 목적이며, 안전마진(엘트립(주))은 대출 중개·보증, 법률·세무 자문·대리를 하지 않습니다.</p>
         </div>
       </div>
-    </div>
-  </section>
-
-  <!-- ⑤ 무료 알림 신청 -->
-  <section class="block" id="alert">
-    <div class="wrap lead-grid">
-      <div class="lead-copy">
-        <div class="kicker">Free Alert &amp; Consultation</div>
-        <h2>관심지역 새 물건, 매일 아침 알려드립니다</h2>
-        <p>무료 알림을 신청하면 관심 지역·유형의 신규 경공매 물건과 안전마진 신호를 정리해 안내합니다. PRO(월 9,900원 예정)는 아직 미오픈으로, 이 폼에서는 결제 없이 출시 알림 사전 신청만 접수합니다. 경락대출·명도·법무사 제휴 상담도 같은 폼으로 접수할 수 있습니다.</p>
-        <ul>
-          <li>신청 즉시 이메일이 발송되는 것은 아니며, 접수 순서대로 안내드립니다.</li>
-          <li>입력하신 정보는 알림·상담 목적으로만 저장하며 외부 광고·제3자 제공에 사용하지 않습니다.</li>
-          <li>원치 않으시면 언제든 수신을 중단할 수 있습니다.</li>
-        </ul>
-      </div>
-      <form class="panel lead-form" id="leadForm" novalidate>
-        <h3>신청 접수</h3>
-        <p class="hint">모든 항목 중 성함·이메일·동의(개인정보 수집·이용 및 면책·책임 동의)는 필수입니다.</p>
-        <div class="form-grid">
-          <div class="field wide">
-            <label for="lKind">신청 유형</label>
-            <select id="lKind">
-              <option value="alert">무료 알림 신청 (관심지역 신규 물건)</option>
-              <option value="pro">PRO 출시 알림 (월 9,900원 예정 · 현재 결제 없음)</option>
-              <option value="b2b">제휴 상담 (경락대출·명도·법무사)</option>
-            </select>
-          </div>
-          <div class="field">
-            <label for="lName">성함</label>
-            <input type="text" id="lName" name="name" autocomplete="name" placeholder="홍길동" required>
-          </div>
-          <div class="field">
-            <label for="lEmail">이메일</label>
-            <input type="text" id="lEmail" name="email" inputmode="email" autocomplete="email" placeholder="name@example.com" required>
-          </div>
-          <div class="field">
-            <label for="lPhone">연락처 <small style="font-weight:500">(선택)</small></label>
-            <input type="text" id="lPhone" name="phone" inputmode="tel" autocomplete="tel" placeholder="010-0000-0000">
-          </div>
-          <div class="field">
-            <label for="lRegion">관심 지역</label>
-            <select id="lRegion">
-              <option value="서울 송파·강동">서울 송파·강동</option>
-              <option value="서울 전체">서울 전체</option>
-              <option value="수원·용인">수원·용인</option>
-              <option value="경기 남부">경기 남부</option>
-              <option value="경기 전체">경기 전체</option>
-              <option value="광역시">부산·대구 등 광역시</option>
-              <option value="전국">전국</option>
-            </select>
-          </div>
-          <div class="field wide">
-            <label for="lInterest">관심 물건 유형</label>
-            <select id="lInterest">
-              <option value="아파트">아파트</option>
-              <option value="상가·업무용">상가·업무용</option>
-              <option value="단독·다가구">단독·다가구</option>
-              <option value="오피스텔">오피스텔</option>
-              <option value="토지·기타">토지·기타</option>
-              <option value="전체">전체</option>
-            </select>
-          </div>
-          <div class="field wide">
-            <label for="lMessage">요청·상담 내용 <small style="font-weight:500">(선택)</small></label>
-            <textarea id="lMessage" name="message" placeholder="예: 송파구 아파트 5억 이하, 대항력 없는 물건만 알림 받고 싶습니다."></textarea>
-          </div>
-        </div>
-        <label class="hp" for="lWebsite" aria-hidden="true">Website<input type="text" id="lWebsite" name="website" tabindex="-1" autocomplete="off"></label>
-        <label class="consent-line" for="lConsent">
-          <input type="checkbox" id="lConsent">
-          <span><b>[필수]</b> 개인정보 수집·이용(성함·이메일·연락처를 알림·상담 목적으로 저장)에 동의합니다.</span>
-        </label>
-        <label class="consent-line" for="lDisclaimer">
-          <input type="checkbox" id="lDisclaimer">
-          <span><b>[필수]</b> 본 서비스는 참고용 정보 제공 도구이며, 실제 입찰·투자·법률 판단의 책임은 이용자 본인에게 있음에 동의합니다.</span>
-        </label>
-        <button type="submit" class="btn btn-primary btn-lg" id="leadSubmit" style="width:100%">신청 접수하기</button>
-        <div class="lead-status" id="leadStatus" role="status" aria-live="polite" hidden></div>
-      </form>
     </div>
   </section>
 
@@ -2075,6 +2097,19 @@ details.more .form-grid { margin-top: 12px; }
     });
   }
 
+
+  /* 2026-12-26 F1 — 모바일 법적 고지 2줄 요약 ↔ 고지 전문 펼침 */
+  (function () {
+    var lt = document.getElementById("legalMore");
+    var bar = document.getElementById("legalNotice");
+    if (!lt || !bar) return;
+    lt.addEventListener("click", function () {
+      var open = bar.classList.toggle("open");
+      lt.setAttribute("aria-expanded", open ? "true" : "false");
+      lt.textContent = open ? "고지 접기" : "고지 전문";
+    });
+  })();
+
   /* ---------- 초기화 ---------- */
   function init() {
     initFilters();
@@ -2102,5 +2137,7 @@ details.more .form-grid { margin-top: 12px; }
 })();
 
 </script>
+<script>window.SM_TRACK_SITE = "safemargin";</script>
+<script src="sm-track.js" defer></script>
 </body>
 </html>
